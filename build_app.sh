@@ -6,10 +6,10 @@ APP_NAME="Macloud"
 APP_BUNDLE="$ROOT_DIR/build/$APP_NAME.app"
 SDK_PATH="/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk"
 
-echo "Building $APP_NAME..."
-swift build -c release --sdk "$SDK_PATH" --package-path "$ROOT_DIR"
+echo "Building $APP_NAME (Universal: arm64 + x86_64)..."
+swift build -c release --sdk "$SDK_PATH" --arch arm64 --arch x86_64 --package-path "$ROOT_DIR"
 
-BIN_PATH="$(swift build -c release --sdk "$SDK_PATH" --package-path "$ROOT_DIR" --show-bin-path)/$APP_NAME"
+BIN_PATH="$(swift build -c release --sdk "$SDK_PATH" --arch arm64 --arch x86_64 --package-path "$ROOT_DIR" --show-bin-path)/$APP_NAME"
 
 rm -rf "$APP_BUNDLE"
 mkdir -p "$APP_BUNDLE/Contents/MacOS"
